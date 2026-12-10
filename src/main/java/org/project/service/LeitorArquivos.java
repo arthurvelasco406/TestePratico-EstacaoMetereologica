@@ -1,7 +1,9 @@
 package org.project.service;
 
 import org.project.enums.StatusEstacao;
+import org.project.enums.StatusLeitura;
 import org.project.enums.TipoProblemaArquivo;
+import org.project.enums.TipoProblemaLeitura;
 import org.project.model.Estacao;
 import org.project.model.Leitura;
 
@@ -23,8 +25,8 @@ public class LeitorArquivos {
         }
 
         ArrayList<Estacao> estacoes = new ArrayList<>();
-        Path pasta = Paths.get(urlPastaPrincipal);
 
+        Path pasta = Paths.get(urlPastaPrincipal);
         if (Files.notExists(pasta) || !Files.isDirectory(pasta)) {
             throw new IllegalArgumentException("Erro: caminho de pasta principal não existe ou não é uma pasta");
         }
@@ -35,11 +37,8 @@ public class LeitorArquivos {
         try {
             fluxo = Files.list(pasta);
             fluxo.forEach(subpastaEstacao -> {
-                System.out.println(subpastaEstacao.getFileName());
-                getEstacao(subpastaEstacao);
+                estacoes.add(getEstacao(subpastaEstacao));
             });
-
-            System.out.println(arquivos);
 
         } catch (IOException e) {
             System.err.println("Erro ao acessar a pasta: " + e.getMessage());
@@ -77,8 +76,7 @@ public class LeitorArquivos {
                 novaEstacao.addProblema(TipoProblemaArquivo.ARQUIVO_INFO_AUSENTE);
             }
 
-            novaEstacao = incluirLeituras(pasta, novaEstacao);
-            return novaEstacao;
+            return incluirLeituras(pasta, novaEstacao);
 
         } catch (Exception e) {
             throw new RuntimeException(e);
@@ -101,7 +99,14 @@ public class LeitorArquivos {
                         numLinha++;
                         continue;
                     }
-                    geradorLeitura.createLeitura(numLinha, linha);
+                    Leitura novaLeitura = geradorLeitura.createLeitura(numLinha, linha);
+
+                    if (!isHorarioUnico(leituras, novaLeitura)){
+                        novaLeitura.addProblema(new Leitura.ProblemaLeitura(TipoProblemaLeitura.HORARIO_REPETIDO, "Horário repetido"));
+                        novaLeitura.setStatus(StatusLeitura.INVALIDA);
+                    }
+
+                    leituras.add(novaLeitura);
                     numLinha++;
                 }
 
@@ -122,6 +127,18 @@ public class LeitorArquivos {
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
+    }
+
+    private boolean isHorarioUnico(ArrayList<Leitura> leituras, Leitura leitura){
+        if (leituras == null || leituras.isEmpty() || leitura == null) return false;
+
+        for (Leitura l : leituras){
+            if (l.getDataHora().equals(leitura.getDataHora())){
+                return false;
+            }
+        }
+
+        return true;
     }
 
 }
