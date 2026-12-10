@@ -6,7 +6,8 @@ import org.project.model.Leitura;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-public class Validador {
+
+public class GeradorLeitura {
 
     public Leitura createLeitura(int numLinha, String linhaDeDados){
         if (linhaDeDados == null || linhaDeDados.isBlank()){
