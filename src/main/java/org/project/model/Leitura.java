@@ -1,18 +1,26 @@
 package org.project.model;
 
+import org.project.enums.StatusLeitura;
+import org.project.enums.TipoProblemaLeitura;
+
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Objects;
 
 public class Leitura {
     private int numLinha;
-    private ArrayList<ProblemaLeitura> problemaLeituras;
+    private ArrayList<ProblemaLeitura> problemas = new ArrayList<>();
     private String estacaoPai;
+    private StatusLeitura status;
 
     private LocalDateTime dataHora;
     private double temperaturaC;
     private double umidade;
     private double chuvaMm;
+
+    public Leitura(int numLinha){
+        this.numLinha = numLinha;
+    }
 
     public Leitura(int numLinha, String estacaoPai, LocalDateTime dataHora, double temperaturaC, double umidade, double chuvaMm) {
         setNumLinha(numLinha);
@@ -21,6 +29,13 @@ public class Leitura {
         setTemperaturaC(temperaturaC);
         setUmidade(umidade);
         setChuvaMm(chuvaMm);
+        status = StatusLeitura.VALIDA;
+    }
+
+    public void addProblema(ProblemaLeitura problema){
+        if (problema != null){
+            problemas.add(problema);
+        }
     }
 
     public int getNumLinha() {
@@ -28,7 +43,7 @@ public class Leitura {
     }
 
     public ArrayList<ProblemaLeitura> getProblemas() {
-        return problemaLeituras;
+        return problemas;
     }
 
     public String getEstacaoPai() {
@@ -56,7 +71,7 @@ public class Leitura {
     }
 
     public void setProblemas(ArrayList<ProblemaLeitura> problemaLeituras) {
-        this.problemaLeituras = problemaLeituras;
+        this.problemas = problemaLeituras;
     }
 
     public void setEstacaoPai(String estacaoPai) {
@@ -95,7 +110,7 @@ public class Leitura {
     public String toString() {
         return "Leitura{" +
                 "numLinha=" + numLinha +
-                ", problemas=" + problemaLeituras +
+                ", problemas=" + problemas +
                 ", estacaoPai='" + estacaoPai + '\'' +
                 ", dataHora=" + dataHora +
                 ", temperaturaC=" + temperaturaC +
@@ -105,10 +120,10 @@ public class Leitura {
     }
 
     public static class ProblemaLeitura {
-        private String tipo;
+        private TipoProblemaLeitura tipo;
         private String descricao;
 
-        public ProblemaLeitura(String tipo, String descricao) {
+        public ProblemaLeitura(TipoProblemaLeitura tipo, String descricao) {
             this.tipo = tipo;
             this.descricao = descricao;
         }
