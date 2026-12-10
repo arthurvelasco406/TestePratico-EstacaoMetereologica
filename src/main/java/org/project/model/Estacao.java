@@ -1,13 +1,16 @@
 package org.project.model;
 
 import org.project.enums.StatusEstacao;
+import org.project.enums.StatusLeitura;
 import org.project.enums.TipoProblemaArquivo;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.Objects;
 
 public class Estacao {
-    private String pastaEstacao;
+    private String codigo;
     private String nome;
     private String cidade;
     private StatusEstacao status;
@@ -15,23 +18,23 @@ public class Estacao {
 
     private ArrayList<TipoProblemaArquivo> problemas = new ArrayList<>();
 
-    public Estacao(String pastaEstacao, String nome, String cidade, StatusEstacao status, ArrayList<Leitura> leituras) {
-        this.pastaEstacao = pastaEstacao;
+    public Estacao(String codigo, String nome, String cidade, StatusEstacao status, ArrayList<Leitura> leituras) {
+        this.codigo = codigo;
         this.nome = nome;
         this.cidade = cidade;
         this.status = status;
         this.leituras = leituras;
     }
 
-    public Estacao(String pastaEstacao, String nome, String cidade, StatusEstacao status) {
-        this.pastaEstacao = pastaEstacao;
+    public Estacao(String codigo, String nome, String cidade, StatusEstacao status) {
+        this.codigo = codigo;
         this.nome = nome;
         this.cidade = cidade;
         this.status = status;
     }
 
-    public Estacao(String pastaEstacao) {
-        this.pastaEstacao = pastaEstacao;
+    public Estacao(String codigo) {
+        this.codigo = codigo;
     }
 
     public void addLeitura(Leitura leitura){
@@ -46,6 +49,22 @@ public class Estacao {
         if (problema != null){
             problemas.add(problema);
         }
+    }
+
+    public ArrayList<Leitura> getLeiturasValidas() {
+        if (leituras == null){
+            return new ArrayList<>();
+        }
+
+        List<Leitura> list = leituras.stream()
+                .filter(leituras -> leituras.getStatus() == StatusLeitura.VALIDA)
+                .toList();
+
+        return new ArrayList<>(list);
+    }
+
+    public String getCodigo() {
+        return codigo;
     }
 
     public String getNome() {
@@ -66,6 +85,10 @@ public class Estacao {
 
     public ArrayList<TipoProblemaArquivo> getProblemas() {
         return problemas;
+    }
+
+    public void setCodigo(String codigo) {
+        this.codigo = codigo;
     }
 
     public void setNome(String nome) {
