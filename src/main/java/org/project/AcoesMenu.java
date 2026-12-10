@@ -1,19 +1,21 @@
 package org.project;
 
+import org.project.enums.TipoProblemaArquivo;
+import org.project.enums.TipoProblemaLeitura;
 import org.project.model.Estacao;
 import org.project.model.Leitura;
 import org.project.service.LeitorArquivos;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 
 public class AcoesMenu {
 
     LeitorArquivos leitor = new LeitorArquivos();
 
     public void gerarResumoPorEstacao(String pastaPrincipal) {
-        System.out.println("\n[Resumo por estação] Processando pasta: " + pastaPrincipal);
-
         ArrayList<Estacao> estacoes = leitor.lerDados(pastaPrincipal);
+        estacoes.sort(Comparator.comparing(Estacao::getCodigo, String.CASE_INSENSITIVE_ORDER));
 
         System.out.println("\n\n================================");
         System.out.println("|      RESUMO POR ESTAÇÃO      |");
@@ -109,6 +111,103 @@ public class AcoesMenu {
     }
 
     public void gerarRelatorioProblemas(String pastaPrincipal) {
-        System.out.println("[Relatório de problemas] Processando pasta: " + pastaPrincipal);
+        ArrayList<Estacao> estacoes = leitor.lerDados(pastaPrincipal);
+        estacoes.sort(Comparator.comparing(Estacao::getCodigo, String.CASE_INSENSITIVE_ORDER));
+
+        System.out.println("\n\n================================");
+        System.out.println("|      RELATÓRIO DE PROBLEMAS      |");
+        System.out.println("================================");
+
+        int qtdArqInfoAusente = 0;
+        int qtdArqLeitAusente = 0;
+        int qtdArqLeitVazio = 0;
+        int qtdFormInvalido = 0;
+        int qtdValorAusente = 0;
+        int qtdTempoForaFaixa = 0;
+        int qtdUmidadeForaFaixa = 0;
+        int qtdChuvaNegativa = 0;
+        int qtdHorarioRepetido = 0;
+
+        for (Estacao estacao : estacoes) {
+            ArrayList<Leitura> leiturasInvalidas = estacao.getLeiturasInvalidas();
+
+            System.out.println("\n================================");
+            System.out.println("       Estação: " + estacao.getCodigo() + " - " + estacao.getNome());
+            System.out.println("\n================================");
+
+            System.out.println("---- Problemas da estação");
+            if (estacao.getProblemas().isEmpty()){
+                System.out.println("Nenhum problema com os arquivos da estação.");
+            }
+            else{
+                for (TipoProblemaArquivo problema : estacao.getProblemas()) {
+                    String arquivoInfo = pastaPrincipal + estacao.getCodigo();
+
+                    if (problema == TipoProblemaArquivo.ARQUIVO_INFO_AUSENTE){
+                        qtdArqInfoAusente++;
+                        arquivoInfo += "info.txt";
+                    }
+                    else if (problema == TipoProblemaArquivo.ARQUIVO_LEITURAS_AUSENTE){
+                        qtdArqLeitAusente++;
+                        arquivoInfo += "leituras.csv";
+
+                    }
+                    else if (problema == TipoProblemaArquivo.ARQUIVO_LEITURAS_VAZIO){
+                        qtdArqLeitVazio++;
+                        arquivoInfo += "leituras.csv";
+                    }
+
+                    System.out.println("Arquivo: "+arquivoInfo+"\nTipo: " + problema.getDescricao());
+                }
+            }
+
+            System.out.println("---- Problemas das leituras");
+            if (leiturasInvalidas.isEmpty()) {
+                System.out.println("Nenhum problema com as leituras dessa estação.");
+            }
+            else {
+                for (Leitura l : leiturasInvalidas) {
+                    String arquivoLeituras = pastaPrincipal + estacao.getCodigo() + "leituras.csv";
+                    System.out.println(" - Arquivo: " + arquivoLeituras);
+                    for (Leitura.ProblemaLeitura problema : l.getProblemas()) {
+                        if (problema.getTipo() == TipoProblemaLeitura.FORMATO_INVALIDO) qtdFormInvalido++;
+                        else if (problema.getTipo() == TipoProblemaLeitura.VALOR_AUSENTE) qtdValorAusente++;
+                        else if (problema.getTipo() == TipoProblemaLeitura.TEMP_FORA_FAIXA) qtdTempoForaFaixa++;
+                        else if (problema.getTipo() == TipoProblemaLeitura.UMIDADE_FORA_FAIXA) qtdUmidadeForaFaixa++;
+                        else if (problema.getTipo() == TipoProblemaLeitura.CHUVA_NEGATIVA) qtdChuvaNegativa++;
+                        else if (problema.getTipo() == TipoProblemaLeitura.HORARIO_REPETIDO) qtdHorarioRepetido++;
+
+                        System.out.println("Linha: " + l.getNumLinha() + " - Tipo: " + problema.getTipo().getDescricao());
+                    }
+                }
+            }
+        }
+
+        System.out.println("------------------------------------------");
+        System.out.println(" TOTAL DE PROBLEMAS POR TIPO");
+        System.out.println("------------------------------------------");
+
+        System.out.println(" - " + TipoProblemaArquivo.ARQUIVO_INFO_AUSENTE.getDescricao() + ": " + qtdArqInfoAusente);
+        System.out.println(" - " + TipoProblemaArquivo.ARQUIVO_LEITURAS_AUSENTE.getDescricao() + ": " + qtdArqLeitAusente);
+        System.out.println(" - " + TipoProblemaArquivo.ARQUIVO_LEITURAS_VAZIO.getDescricao() + ": " + qtdArqLeitVazio);
+        System.out.println(" - " + TipoProblemaLeitura.FORMATO_INVALIDO.getDescricao() + ": " + qtdFormInvalido);
+        System.out.println(" - " + TipoProblemaLeitura.VALOR_AUSENTE.getDescricao() + ": " + qtdValorAusente);
+        System.out.println(" - " + TipoProblemaLeitura.TEMP_FORA_FAIXA.getDescricao() + ": " + qtdTempoForaFaixa);
+        System.out.println(" - " + TipoProblemaLeitura.UMIDADE_FORA_FAIXA.getDescricao() + ": " + qtdUmidadeForaFaixa);
+        System.out.println(" - " + TipoProblemaLeitura.CHUVA_NEGATIVA.getDescricao() + ": " + qtdChuvaNegativa);
+        System.out.println(" - " + TipoProblemaLeitura.HORARIO_REPETIDO.getDescricao() + ": " + qtdHorarioRepetido);
+
+        int somaProblemas = qtdArqInfoAusente
+                + qtdArqLeitAusente
+                + qtdArqLeitVazio
+                + qtdFormInvalido
+                + qtdValorAusente
+                + qtdTempoForaFaixa
+                + qtdUmidadeForaFaixa
+                + qtdChuvaNegativa
+                + qtdHorarioRepetido;
+
+        System.out.println("\n------------------------------------------");
+        System.out.println("Total geral de problemas: " + somaProblemas);
     }
 }
