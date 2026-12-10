@@ -6,9 +6,7 @@ import org.project.enums.TipoProblemaArquivo;
 import org.project.enums.TipoProblemaLeitura;
 import org.project.model.Estacao;
 import org.project.model.Leitura;
-
 import java.io.BufferedReader;
-import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -99,6 +97,7 @@ public class LeitorArquivos {
 
                     Leitura novaLeitura = geradorLeitura.createLeitura(numLinha, linha);
 
+                    //Verifica se tem leitura com o mesmo horário
                     if (novaLeitura.getDataHora() != null) {
                         if (!isHorarioUnico(leituras, novaLeitura)) {
                             novaLeitura.addProblema(new Leitura.ProblemaLeitura(TipoProblemaLeitura.HORARIO_REPETIDO, "Horário repetido"));
@@ -128,7 +127,7 @@ public class LeitorArquivos {
     }
 
     private boolean isHorarioUnico(ArrayList<Leitura> leituras, Leitura leitura) {
-        if (leituras == null || leituras.isEmpty() || leitura == null) return false;
+        if (leituras == null || leituras.isEmpty() || leitura == null) return true;
 
         for (Leitura l : leituras) {
             if (leitura.getDataHora() != null && l.getDataHora() != null) {
