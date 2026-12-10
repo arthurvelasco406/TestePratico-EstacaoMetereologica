@@ -51,28 +51,25 @@ public class LeitorArquivos {
     }
 
 
-    private Estacao getEstacao(Path pasta){
-        Path arquivoInfo = Paths.get(pasta.toAbsolutePath()+"/info.txt");
+    private Estacao getEstacao(Path pasta) {
+        Path arquivoInfo = Paths.get(pasta.toAbsolutePath() + "/info.txt");
         ArrayList<Leitura> leituras = new ArrayList<>();
         Estacao novaEstacao = new Estacao(pasta.getFileName().toString());
         try {
-            if (arquivoInfo.toFile().exists()){
+            if (arquivoInfo.toFile().exists()) {
                 BufferedReader br = Files.newBufferedReader(arquivoInfo, StandardCharsets.UTF_8);
                 String linha;
 
-                while ((linha = br.readLine()) != null){
+                while ((linha = br.readLine()) != null) {
                     if (linha.contains("nome=")) {
                         novaEstacao.setNome(linha.split("=")[1]);
-                    }
-                    else if (linha.contains("cidade=")) {
+                    } else if (linha.contains("cidade=")) {
                         novaEstacao.setCidade(linha.split("=")[1]);
-                    }
-                    else if (linha.contains("situacao=")) {
+                    } else if (linha.contains("situacao=")) {
                         novaEstacao.setStatus(StatusEstacao.valueOf(linha.split("=")[1]));
                     }
                 }
-            }
-            else {
+            } else {
                 novaEstacao.addProblema(TipoProblemaArquivo.ARQUIVO_INFO_AUSENTE);
             }
 
@@ -83,42 +80,43 @@ public class LeitorArquivos {
         }
     }
 
-    private Estacao incluirLeituras(Path pasta, Estacao estacao){
-        Path arquivoLeituras = Paths.get(pasta.toAbsolutePath()+"/leituras.csv");
+    private Estacao incluirLeituras(Path pasta, Estacao estacao) {
+        Path arquivoLeituras = Paths.get(pasta.toAbsolutePath() + "/leituras.csv");
         ArrayList<Leitura> leituras = new ArrayList<>();
         try {
-            if (arquivoLeituras.toFile().exists()){
+            if (arquivoLeituras.toFile().exists()) {
                 BufferedReader br = Files.newBufferedReader(arquivoLeituras, StandardCharsets.UTF_8);
                 String linha;
                 int numLinha = 1;
 
                 GeradorLeitura geradorLeitura = new GeradorLeitura();
 
-                while ((linha = br.readLine()) != null){
-                    if (numLinha == 1){
+                while ((linha = br.readLine()) != null) {
+                    if (numLinha == 1) {
                         numLinha++;
                         continue;
                     }
+
                     Leitura novaLeitura = geradorLeitura.createLeitura(numLinha, linha);
 
-                    if (!isHorarioUnico(leituras, novaLeitura)){
-                        novaLeitura.addProblema(new Leitura.ProblemaLeitura(TipoProblemaLeitura.HORARIO_REPETIDO, "Horário repetido"));
-                        novaLeitura.setStatus(StatusLeitura.INVALIDA);
+                    if (novaLeitura.getDataHora() != null) {
+                        if (!isHorarioUnico(leituras, novaLeitura)) {
+                            novaLeitura.addProblema(new Leitura.ProblemaLeitura(TipoProblemaLeitura.HORARIO_REPETIDO, "Horário repetido"));
+                            novaLeitura.setStatus(StatusLeitura.INVALIDA);
+                        }
                     }
 
                     leituras.add(novaLeitura);
                     numLinha++;
                 }
 
-                if (leituras.isEmpty()){
+                if (leituras.isEmpty()) {
                     estacao.addProblema(TipoProblemaArquivo.ARQUIVO_LEITURAS_VAZIO);
                     return estacao;
                 }
 
                 estacao.setLeituras(leituras);
-            }
-
-            else {
+            } else {
                 estacao.addProblema(TipoProblemaArquivo.ARQUIVO_LEITURAS_AUSENTE);
             }
 
@@ -129,15 +127,17 @@ public class LeitorArquivos {
         }
     }
 
-    private boolean isHorarioUnico(ArrayList<Leitura> leituras, Leitura leitura){
+    private boolean isHorarioUnico(ArrayList<Leitura> leituras, Leitura leitura) {
         if (leituras == null || leituras.isEmpty() || leitura == null) return false;
 
-        for (Leitura l : leituras){
-            if (l.getDataHora().equals(leitura.getDataHora())){
-                return false;
+        for (Leitura l : leituras) {
+            if (leitura.getDataHora() != null && l.getDataHora() != null) {
+
+                if (l.getDataHora().equals(leitura.getDataHora())) {
+                    return false;
+                }
             }
         }
-
         return true;
     }
 
