@@ -37,22 +37,22 @@ public class Estacao {
         this.codigo = codigo;
     }
 
-    public void addLeitura(Leitura leitura){
-        if (leitura == null){
+    public void addLeitura(Leitura leitura) {
+        if (leitura == null) {
             throw new IllegalArgumentException("Erro: parâmetro leitura não pode ser nulo para adicionar nas leituras de uma estacao.");
         }
 
         leituras.add(leitura);
     }
 
-    public void addProblema(TipoProblemaArquivo problema){
-        if (problema != null){
+    public void addProblema(TipoProblemaArquivo problema) {
+        if (problema != null) {
             problemas.add(problema);
         }
     }
 
     public ArrayList<Leitura> getLeiturasValidas() {
-        if (leituras == null){
+        if (leituras == null) {
             return new ArrayList<>();
         }
 
@@ -64,7 +64,7 @@ public class Estacao {
     }
 
     public ArrayList<Leitura> getLeiturasInvalidas() {
-        if (leituras == null){
+        if (leituras == null) {
             return new ArrayList<>();
         }
 
