@@ -10,21 +10,18 @@ import java.util.Objects;
 public class Leitura {
     private int numLinha;
     private ArrayList<ProblemaLeitura> problemas = new ArrayList<>();
-    private String estacaoPai;
     private StatusLeitura status;
-
     private LocalDateTime dataHora;
     private double temperaturaC;
     private double umidade;
     private double chuvaMm;
 
-    public Leitura(int numLinha){
+    public Leitura(int numLinha) {
         this.numLinha = numLinha;
     }
 
-    public Leitura(int numLinha, String estacaoPai, LocalDateTime dataHora, double temperaturaC, double umidade, double chuvaMm) {
+    public Leitura(int numLinha, LocalDateTime dataHora, double temperaturaC, double umidade, double chuvaMm) {
         setNumLinha(numLinha);
-        setEstacaoPai(estacaoPai);
         setDataHora(dataHora);
         setTemperaturaC(temperaturaC);
         setUmidade(umidade);
@@ -32,9 +29,10 @@ public class Leitura {
         status = StatusLeitura.VALIDA;
     }
 
-    public void addProblema(ProblemaLeitura problema){
-        if (problema != null){
+    public void addProblema(ProblemaLeitura problema) {
+        if (problema != null) {
             problemas.add(problema);
+            setStatus(StatusLeitura.INVALIDA);
         }
     }
 
@@ -42,13 +40,14 @@ public class Leitura {
         return numLinha;
     }
 
+    public StatusLeitura getStatus() {
+        return status;
+    }
+
     public ArrayList<ProblemaLeitura> getProblemas() {
         return problemas;
     }
 
-    public String getEstacaoPai() {
-        return estacaoPai;
-    }
 
     public LocalDateTime getDataHora() {
         return dataHora;
@@ -74,10 +73,6 @@ public class Leitura {
         this.problemas = problemaLeituras;
     }
 
-    public void setEstacaoPai(String estacaoPai) {
-        this.estacaoPai = estacaoPai;
-    }
-
     public void setDataHora(LocalDateTime dataHora) {
         this.dataHora = dataHora;
     }
@@ -94,16 +89,20 @@ public class Leitura {
         this.chuvaMm = chuvaMm;
     }
 
+    public void setStatus(StatusLeitura status) {
+        this.status = status;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Leitura leitura = (Leitura) o;
-        return numLinha == leitura.numLinha && Objects.equals(estacaoPai, leitura.estacaoPai) && Objects.equals(dataHora, leitura.dataHora);
+        return numLinha == leitura.numLinha && Double.compare(temperaturaC, leitura.temperaturaC) == 0 && Double.compare(umidade, leitura.umidade) == 0 && Double.compare(chuvaMm, leitura.chuvaMm) == 0 && status == leitura.status && Objects.equals(dataHora, leitura.dataHora);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(numLinha, estacaoPai, dataHora);
+        return Objects.hash(numLinha, status, dataHora, temperaturaC, umidade, chuvaMm);
     }
 
     @Override
@@ -111,7 +110,7 @@ public class Leitura {
         return "Leitura{" +
                 "numLinha=" + numLinha +
                 ", problemas=" + problemas +
-                ", estacaoPai='" + estacaoPai + '\'' +
+                ", status=" + status +
                 ", dataHora=" + dataHora +
                 ", temperaturaC=" + temperaturaC +
                 ", umidade=" + umidade +
@@ -126,6 +125,14 @@ public class Leitura {
         public ProblemaLeitura(TipoProblemaLeitura tipo, String descricao) {
             this.tipo = tipo;
             this.descricao = descricao;
+        }
+
+        public TipoProblemaLeitura getTipo() {
+            return tipo;
+        }
+
+        public String getDescricao() {
+            return descricao;
         }
     }
 }
