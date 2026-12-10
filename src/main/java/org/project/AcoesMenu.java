@@ -131,17 +131,22 @@ public class AcoesMenu {
         for (Estacao estacao : estacoes) {
             ArrayList<Leitura> leiturasInvalidas = estacao.getLeiturasInvalidas();
 
-            System.out.println("\n================================");
-            System.out.println("       Estação: " + estacao.getCodigo() + " - " + estacao.getNome());
-            System.out.println("\n================================");
+            System.out.println("\n==========================================");
 
-            System.out.println("---- Problemas da estação");
+            String nomeEstacao = estacao.getNome();
+            if (nomeEstacao == null || nomeEstacao.isBlank()){
+                nomeEstacao = "[Arquivo info.txt não consta nome]";
+            }
+
+            System.out.println("Estação: " + estacao.getCodigo() + " - " + nomeEstacao);
+
+            System.out.println("---- Problemas de arquivo");
             if (estacao.getProblemas().isEmpty()){
-                System.out.println("Nenhum problema com os arquivos da estação.");
+                System.out.println("*** Nenhum problema com os arquivos da estação ***");
             }
             else{
                 for (TipoProblemaArquivo problema : estacao.getProblemas()) {
-                    String arquivoInfo = pastaPrincipal + estacao.getCodigo();
+                    String arquivoInfo = pastaPrincipal + "/" + estacao.getCodigo() + "/";
 
                     if (problema == TipoProblemaArquivo.ARQUIVO_INFO_AUSENTE){
                         qtdArqInfoAusente++;
@@ -157,18 +162,17 @@ public class AcoesMenu {
                         arquivoInfo += "leituras.csv";
                     }
 
-                    System.out.println("Arquivo: "+arquivoInfo+"\nTipo: " + problema.getDescricao());
+                    System.out.println("* Tipo: " + problema.getDescricao() + " - Arquivo: "+arquivoInfo);
                 }
             }
 
-            System.out.println("---- Problemas das leituras");
+            System.out.println("\n---- Problemas das leituras");
             if (leiturasInvalidas.isEmpty()) {
-                System.out.println("Nenhum problema com as leituras dessa estação.");
+                System.out.println("*** Nenhum problema com as leituras dessa estação ***");
             }
             else {
                 for (Leitura l : leiturasInvalidas) {
-                    String arquivoLeituras = pastaPrincipal + estacao.getCodigo() + "leituras.csv";
-                    System.out.println(" - Arquivo: " + arquivoLeituras);
+                    String arquivoLeituras = pastaPrincipal + "/" + estacao.getCodigo() + "/" + "leituras.csv";
                     for (Leitura.ProblemaLeitura problema : l.getProblemas()) {
                         if (problema.getTipo() == TipoProblemaLeitura.FORMATO_INVALIDO) qtdFormInvalido++;
                         else if (problema.getTipo() == TipoProblemaLeitura.VALOR_AUSENTE) qtdValorAusente++;
@@ -177,13 +181,13 @@ public class AcoesMenu {
                         else if (problema.getTipo() == TipoProblemaLeitura.CHUVA_NEGATIVA) qtdChuvaNegativa++;
                         else if (problema.getTipo() == TipoProblemaLeitura.HORARIO_REPETIDO) qtdHorarioRepetido++;
 
-                        System.out.println("Linha: " + l.getNumLinha() + " - Tipo: " + problema.getTipo().getDescricao());
+                        System.out.println("* Linha: " + l.getNumLinha() + " - Tipo: " + problema.getTipo().getDescricao() + " - Arquivo: " + arquivoLeituras);
                     }
                 }
             }
         }
 
-        System.out.println("------------------------------------------");
+        System.out.println("\n------------------------------------------");
         System.out.println(" TOTAL DE PROBLEMAS POR TIPO");
         System.out.println("------------------------------------------");
 
@@ -207,7 +211,7 @@ public class AcoesMenu {
                 + qtdChuvaNegativa
                 + qtdHorarioRepetido;
 
-        System.out.println("\n------------------------------------------");
+        System.out.println("------------------------------------------");
         System.out.println("Total geral de problemas: " + somaProblemas);
     }
 }
