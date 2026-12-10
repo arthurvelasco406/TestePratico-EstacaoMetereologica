@@ -36,3 +36,9 @@ Foi útil para descobir como colocar duas casas decimais em valores do tipo doub
 - Criação do leitor de arquivos
 <br>
 A IA me forneceu o código básico que recebe a url e lê as linhas do arquivo. Novamente, apenas aproveitei esse código e organizei melhor o a estrutura em funções seperadas, pois a IA gerou muitas etapas na mesma função com blocos try-catch aninhados.
+<br><br>
+- Criacao de Comparator para ordenar a lista de estações em ordem alfabética pelo código.
+<br><br>
+- Conferência de resultados do programa com os dados dos arquivos.
+<br>
+Usei a IA para conferir se havia erros de horário repetidos em alguns arquivos de teste pois os resultados da aplicação estavam mostrando problemas. Assim, consegui identificar uma validação incorreta que estava adicionando problemas em leituras que estavam corretas.
