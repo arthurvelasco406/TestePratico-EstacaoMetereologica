@@ -36,29 +36,14 @@ public class LeitorArquivos {
             fluxo = Files.list(pasta);
             fluxo.forEach(subpastaEstacao -> {
                 System.out.println(subpastaEstacao.getFileName());
-//                File info = Paths.get(subpastaEstacao.toAbsolutePath()+"/info.txt").toFile();
-//                File leituras = Paths.get(subpastaEstacao.toAbsolutePath()+"/leituras.csv").toFile();
-//                System.out.println("arquivo:"+info.);
-
                 getEstacao(subpastaEstacao);
             });
 
-
             System.out.println(arquivos);
 
-//            System.out.println("=== " + arquivo.getFileName() + " ===");
-//
-//            BufferedReader br = Files.newBufferedReader(arquivo, StandardCharsets.UTF_8);
-//            String linha;
-//            while ((linha = br.readLine()) != null) {
-//                System.out.println(linha);
-//            }
         } catch (IOException e) {
             System.err.println("Erro ao acessar a pasta: " + e.getMessage());
         } finally {
-//            if (br != null) {
-//                br.close();
-//            }
             if (fluxo != null) {
                 fluxo.close();
             }
@@ -68,14 +53,13 @@ public class LeitorArquivos {
 
 
     private Estacao getEstacao(Path pasta){
-        Path info = Paths.get(pasta.toAbsolutePath()+"/info.txt");
+        Path arquivoInfo = Paths.get(pasta.toAbsolutePath()+"/info.txt");
         ArrayList<Leitura> leituras = new ArrayList<>();
         Estacao novaEstacao = new Estacao(pasta.getFileName().toString());
         try {
-            if (info.toFile().exists()){
-                BufferedReader br = Files.newBufferedReader(info, StandardCharsets.UTF_8);
+            if (arquivoInfo.toFile().exists()){
+                BufferedReader br = Files.newBufferedReader(arquivoInfo, StandardCharsets.UTF_8);
                 String linha;
-                int numLinha = 1;
 
                 while ((linha = br.readLine()) != null){
                     if (linha.contains("nome=")) {
@@ -87,16 +71,13 @@ public class LeitorArquivos {
                     else if (linha.contains("situacao=")) {
                         novaEstacao.setStatus(StatusEstacao.valueOf(linha.split("=")[1]));
                     }
-                    System.out.println(linha);
-                    numLinha++;
                 }
-
-                leituras = getLeituras(pasta);
             }
             else {
                 novaEstacao.addProblema(TipoProblemaArquivo.ARQUIVO_INFO_AUSENTE);
             }
 
+            novaEstacao = incluirLeituras(pasta, novaEstacao);
             return novaEstacao;
 
         } catch (Exception e) {
@@ -104,17 +85,43 @@ public class LeitorArquivos {
         }
     }
 
-    private ArrayList<Leitura> getLeituras(Path pasta){
-        //Aqui é onde se lê as linhas do arquivo e usa o GeradorLeitura
-        return null;
-    }
+    private Estacao incluirLeituras(Path pasta, Estacao estacao){
+        Path arquivoLeituras = Paths.get(pasta.toAbsolutePath()+"/leituras.csv");
+        ArrayList<Leitura> leituras = new ArrayList<>();
+        try {
+            if (arquivoLeituras.toFile().exists()){
+                BufferedReader br = Files.newBufferedReader(arquivoLeituras, StandardCharsets.UTF_8);
+                String linha;
+                int numLinha = 1;
 
-    public File getArquivoLeituras() {
-        return null;
-    }
+                GeradorLeitura geradorLeitura = new GeradorLeitura();
 
-    public File getArquivoInfo() {
-        return null;
+                while ((linha = br.readLine()) != null){
+                    if (numLinha == 1){
+                        numLinha++;
+                        continue;
+                    }
+                    geradorLeitura.createLeitura(numLinha, linha);
+                    numLinha++;
+                }
+
+                if (leituras.isEmpty()){
+                    estacao.addProblema(TipoProblemaArquivo.ARQUIVO_LEITURAS_VAZIO);
+                    return estacao;
+                }
+
+                estacao.setLeituras(leituras);
+            }
+
+            else {
+                estacao.addProblema(TipoProblemaArquivo.ARQUIVO_LEITURAS_AUSENTE);
+            }
+
+            return estacao;
+
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
     }
 
 }
