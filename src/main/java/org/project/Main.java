@@ -11,6 +11,7 @@ public class Main {
     public static void main(String[] args) {
 
 //        leitor.lerDados("/home/usuario/Área de trabalho/teste-pratico-dados-estacoes/estacoes");
+        AcoesMenu acoesMenu = new AcoesMenu();
 
         try {
             String pastaPrincipal = solicitarUrlPasta();
@@ -29,10 +30,10 @@ public class Main {
                         System.out.println("Encerrando o programa...");
                         break;
                     case 1:
-                        gerarResumoPorEstacao(pastaPrincipal);
+                        acoesMenu.gerarResumoPorEstacao(pastaPrincipal);
                         break;
                     case 2:
-                        gerarRelatorioProblemas(pastaPrincipal);
+                        acoesMenu.gerarRelatorioProblemas(pastaPrincipal);
                         break;
                     default:
                         System.out.println("Opção inválida. Escolha dentre as opções mostradas no menu.");
@@ -83,11 +84,5 @@ public class Main {
         }
     }
 
-    private static void gerarResumoPorEstacao(String pastaPrincipal) {
-        System.out.println("[Resumo por estação] Processando pasta: " + pastaPrincipal);
-    }
 
-    private static void gerarRelatorioProblemas(String pastaPrincipal) {
-        System.out.println("[Relatório de problemas] Processando pasta: " + pastaPrincipal);
-    }
 }
