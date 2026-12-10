@@ -10,7 +10,7 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
 
-//        leitor.lerDados("/home/usuario/Área de trabalho/teste-pratico-dados-estacoes/estacoes");
+//        /home/usuario/Área de trabalho/teste-pratico-dados-estacoes/estacoes
         AcoesMenu acoesMenu = new AcoesMenu();
 
         try {
@@ -48,6 +48,9 @@ public class Main {
 
     private static void exibirMenu() {
         System.out.println("\n==========================");
+        System.out.println("|          MENU          |");
+        System.out.println("==========================");
+
         System.out.println("0 - Sair");
         System.out.println("1 - Resumo por estação");
         System.out.println("2 - Relatório de problemas");
