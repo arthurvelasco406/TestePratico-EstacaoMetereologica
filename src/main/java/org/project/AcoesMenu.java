@@ -25,11 +25,10 @@ public class AcoesMenu {
             System.out.println("\n================================");
             System.out.println("Estação: " + estacao.getCodigo());
 
-            if ((estacao.getNome() == null || estacao.getNome().isBlank()) && estacao.getStatus() == null){
+            if ((estacao.getNome() == null || estacao.getNome().isBlank()) && estacao.getStatus() == null) {
                 System.out.println("Nome: Estação sem arquivo info.txt");
                 System.out.println("Situação: Estação sem arquivo info.txt");
-            }
-            else {
+            } else {
                 System.out.println("Nome: " + estacao.getNome());
                 System.out.println("Situação: " + estacao.getStatus());
             }
@@ -43,16 +42,15 @@ public class AcoesMenu {
                 double tempMin = getTemperaturaMin(leiturasValidas);
                 double chuvaTotal = getChuvaTotal(leiturasValidas);
 
-                System.out.println("-------");
+                System.out.println();
                 System.out.println("-> Total leituras: " + estacao.getLeituras().size());
                 System.out.println("-> Leituras válidas: " + qtdLeiturasValidas);
                 System.out.printf("-> Temperatura média (ºC): %.2f%n", tempMedia);
                 System.out.println("-> Temperatura máxima (ºC): " + tempMax);
                 System.out.println("-> Temperatura mínima (ºC): " + tempMin);
                 System.out.printf("-> Chuva total (mm): %.2f%n", chuvaTotal);
-            }
-            else {
-                System.out.println("-------");
+            } else {
+                System.out.println();
                 System.out.println("-> Leituras válidas: Estação sem leituras válidas!");
                 System.out.println("-> Temperatura média (ºC): Estação sem leituras válidas!");
                 System.out.println("-> Temperatura máxima (ºC): Estação sem leituras válidas!");
@@ -114,9 +112,9 @@ public class AcoesMenu {
         ArrayList<Estacao> estacoes = leitor.lerDados(pastaPrincipal);
         estacoes.sort(Comparator.comparing(Estacao::getCodigo, String.CASE_INSENSITIVE_ORDER));
 
-        System.out.println("\n\n================================");
+        System.out.println("\n\n====================================");
         System.out.println("|      RELATÓRIO DE PROBLEMAS      |");
-        System.out.println("================================");
+        System.out.println("====================================");
 
         int qtdArqInfoAusente = 0;
         int qtdArqLeitAusente = 0;
@@ -134,43 +132,39 @@ public class AcoesMenu {
             System.out.println("\n==========================================");
 
             String nomeEstacao = estacao.getNome();
-            if (nomeEstacao == null || nomeEstacao.isBlank()){
+            if (nomeEstacao == null || nomeEstacao.isBlank()) {
                 nomeEstacao = "[Arquivo info.txt não consta nome]";
             }
 
             System.out.println("Estação: " + estacao.getCodigo() + " - " + nomeEstacao);
 
             System.out.println("---- Problemas de arquivo");
-            if (estacao.getProblemas().isEmpty()){
+            if (estacao.getProblemas().isEmpty()) {
                 System.out.println("*** Nenhum problema com os arquivos da estação ***");
-            }
-            else{
+            } else {
                 for (TipoProblemaArquivo problema : estacao.getProblemas()) {
                     String arquivoInfo = pastaPrincipal + "/" + estacao.getCodigo() + "/";
 
-                    if (problema == TipoProblemaArquivo.ARQUIVO_INFO_AUSENTE){
+                    if (problema == TipoProblemaArquivo.ARQUIVO_INFO_AUSENTE) {
                         qtdArqInfoAusente++;
                         arquivoInfo += "info.txt";
-                    }
-                    else if (problema == TipoProblemaArquivo.ARQUIVO_LEITURAS_AUSENTE){
+                    } else if (problema == TipoProblemaArquivo.ARQUIVO_LEITURAS_AUSENTE) {
                         qtdArqLeitAusente++;
                         arquivoInfo += "leituras.csv";
 
-                    }
-                    else if (problema == TipoProblemaArquivo.ARQUIVO_LEITURAS_VAZIO){
+                    } else if (problema == TipoProblemaArquivo.ARQUIVO_LEITURAS_VAZIO) {
                         qtdArqLeitVazio++;
                         arquivoInfo += "leituras.csv";
                     }
 
-                    System.out.println("* Tipo: " + problema.getDescricao() + " - Arquivo: "+arquivoInfo);
+                    System.out.println("* Tipo: " + problema.getDescricao() + " - Arquivo: " + arquivoInfo);
                 }
             }
 
             System.out.println("\n---- Problemas das leituras");
             if (leiturasInvalidas.isEmpty()) {
                 System.out.println("*** Nenhum problema com as leituras dessa estação ***");
-            }
-            else {
+            } else {
                 for (Leitura l : leiturasInvalidas) {
                     String arquivoLeituras = pastaPrincipal + "/" + estacao.getCodigo() + "/" + "leituras.csv";
                     for (Leitura.ProblemaLeitura problema : l.getProblemas()) {
