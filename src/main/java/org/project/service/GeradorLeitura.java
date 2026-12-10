@@ -1,5 +1,7 @@
 package org.project.service;
 
+import com.sun.management.UnixOperatingSystemMXBean;
+import org.project.enums.StatusLeitura;
 import org.project.enums.TipoProblemaLeitura;
 import org.project.model.Leitura;
 
@@ -20,6 +22,13 @@ public class GeradorLeitura {
         try {
             Leitura novaLeitura = new Leitura(numLinha);
             novaLeitura = validarDados(novaLeitura, linhaDeDados);
+
+            if (novaLeitura.getProblemas().size() > 0){
+                novaLeitura.setStatus(StatusLeitura.INVALIDA);
+            }
+            else {
+                novaLeitura.setStatus(StatusLeitura.VALIDA);
+            }
 
             return novaLeitura;
 
@@ -65,10 +74,13 @@ public class GeradorLeitura {
 
         if (!numerosValidos){
             leitura.addProblema(new Leitura.ProblemaLeitura(TipoProblemaLeitura.FORMATO_INVALIDO, descricaoProblema));
+            return leitura;
         }
 
         String[] partes = dados.split(";", -1);
 
+        if (partes.length >= 2){
+        }
         leitura = validarTemperatura(leitura, partes[1]);
         leitura = validarUmidade(leitura, partes[2]);
         leitura = validarChuva(leitura, partes[3]);
