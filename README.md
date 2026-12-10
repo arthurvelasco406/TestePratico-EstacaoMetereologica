@@ -1,7 +1,38 @@
 # TestePratico-EstacaoMetereologica
 
+## Requisitos para executar
+- JDK 27.0.1
+
+## Como executar
+- Baixe o projeto em seu computador.
+- Abra em sua IDE. De preferência pelo Intellij, pois foi a usada para o desenvolvimento para evitar qualquer incompatibilidade.
+- Execute o arquivo `Main`, localizado em `src/main/java/org/project`
+
+## Decisões
+**Problemas de leituras e arquivos**
+<br>
+Como uma leitura pode ter mais de um problema, decidi criar no objeto uma lista de problemas que são adicionado a ela durante sua validação e criação. Como ter um problema não impede a leitura de existir ou de ter algum dado que possa ser usado de outra forma, ela pode ser instanciada mesmo tendo problemas em sua lista. Porém, se ela tiver pelo menos 1 problema na lista, automaticamente ela altera a situação para inválida.
+<br>
+
+
+
+
+
 ## Uso de I.A
 **Modelo: Gemini**
 
 - Criação de regex e DateTimeFormatter para validar o formato dos dados de uma linha de leitura.
-- 
+<br>
+Nessa parte quase não precisei alterar a resposta da IA, pois usei basicamente a regex que ela forneceu de acordo com as regras que descrevi para ela.
+<br><br>
+- Criação da estrutura do Menu e das funções de capturar a url e opção que o usuário digita no teclado.
+<br>
+Aqui, precisei alterar algumas partes que ela me forneceu e dividir melhor os comandos em funções novas e mais organizadas, como o uso de Scanner para capturar os dados do teclado.
+<br><br>
+- Formatação de prints nas funções da classe OpcoesMenu.
+<br>
+Foi útil para descobir como colocar duas casas decimais em valores do tipo double em Java, algo que não me recordava.
+<br><br>
+- Criação do leitor de arquivos
+<br>
+A IA me forneceu o código básico que recebe a url e lê as linhas do arquivo. Novamente, apenas aproveitei esse código e organizei melhor o a estrutura em funções seperadas, pois a IA gerou muitas etapas na mesma função com blocos try-catch aninhados.
