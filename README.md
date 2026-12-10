@@ -9,14 +9,14 @@
 - Execute o arquivo `Main`, localizado em `src/main/java/org/project`
 
 ## Decisões
+**Interação com o usuário**
+<br>
+Para melhor interação com o usuário, decidi criar um menu para ele digitar a opção que deseja realizar. Acredito que dessa forma seja mais agradável do que por linha de comando, pois assim o usuário não precisa decorar comando específicos. 
+
 **Problemas de leituras e arquivos**
 <br>
 Como uma leitura pode ter mais de um problema, decidi criar no objeto uma lista de problemas que são adicionado a ela durante sua validação e criação. Como ter um problema não impede a leitura de existir ou de ter algum dado que possa ser usado de outra forma, ela pode ser instanciada mesmo tendo problemas em sua lista. Porém, se ela tiver pelo menos 1 problema na lista, automaticamente ela altera a situação para inválida.
 <br>
-
-
-
-
 
 ## Uso de I.A
 **Modelo: Gemini**
