@@ -63,6 +63,18 @@ public class Estacao {
         return new ArrayList<>(list);
     }
 
+    public ArrayList<Leitura> getLeiturasInvalidas() {
+        if (leituras == null){
+            return new ArrayList<>();
+        }
+
+        List<Leitura> list = leituras.stream()
+                .filter(leituras -> leituras.getStatus() == StatusLeitura.INVALIDA)
+                .toList();
+
+        return new ArrayList<>(list);
+    }
+
     public String getCodigo() {
         return codigo;
     }
