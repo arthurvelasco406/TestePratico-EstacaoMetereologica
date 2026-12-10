@@ -7,24 +7,31 @@ import java.util.ArrayList;
 import java.util.Objects;
 
 public class Estacao {
+    private String pastaEstacao;
     private String nome;
     private String cidade;
     private StatusEstacao status;
     private ArrayList<Leitura> leituras;
 
-    private ArrayList<TipoProblemaArquivo> problemas;
+    private ArrayList<TipoProblemaArquivo> problemas = new ArrayList<>();
 
-    public Estacao(String nome, String cidade, StatusEstacao status, ArrayList<Leitura> leituras) {
+    public Estacao(String pastaEstacao, String nome, String cidade, StatusEstacao status, ArrayList<Leitura> leituras) {
+        this.pastaEstacao = pastaEstacao;
         this.nome = nome;
         this.cidade = cidade;
         this.status = status;
         this.leituras = leituras;
     }
 
-    public Estacao(String nome, String cidade, StatusEstacao status) {
+    public Estacao(String pastaEstacao, String nome, String cidade, StatusEstacao status) {
+        this.pastaEstacao = pastaEstacao;
         this.nome = nome;
         this.cidade = cidade;
         this.status = status;
+    }
+
+    public Estacao(String pastaEstacao) {
+        this.pastaEstacao = pastaEstacao;
     }
 
     public void addLeitura(Leitura leitura){
@@ -33,6 +40,12 @@ public class Estacao {
         }
 
         leituras.add(leitura);
+    }
+
+    public void addProblema(TipoProblemaArquivo problema){
+        if (problema != null){
+            problemas.add(problema);
+        }
     }
 
     public String getNome() {
