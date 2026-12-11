@@ -2,17 +2,14 @@ package org.project;
 
 import org.project.service.LeitorArquivos;
 
-import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Scanner;
-import java.util.stream.Stream;
 
 public class Main {
     public static void main(String[] args) {
 
-//        /home/usuario/Área de trabalho/teste-pratico-dados-estacoes/estacoes
         AcoesMenu acoesMenu = new AcoesMenu();
 
         System.out.println("\n======= SISTEMA DE ANÁLISE DE ESTAÇÕES METEREOLÓGICAS =======");
