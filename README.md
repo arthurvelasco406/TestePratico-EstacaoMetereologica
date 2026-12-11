@@ -1,4 +1,4 @@
-# Teste Prático-Estação Metereológica
+# Teste Prático-Estação Meteorológica
 
 ## Requisitos para executar
 - JDK 27.0.1
