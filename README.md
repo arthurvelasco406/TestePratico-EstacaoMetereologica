@@ -1,11 +1,11 @@
-# TestePratico-EstacaoMetereologica
+# Teste Pratico-Estação Metereológica
 
 ## Requisitos para executar
 - JDK 27.0.1
 
 ## Como executar
-- Baixe o projeto em seu computador.
-- Abra em sua IDE. De preferência pelo Intellij, pois foi a usada para o desenvolvimento para evitar qualquer incompatibilidade.
+- Baixe o projeto em seu computador a partir da branch `main` do repositório.
+- Abra o projeto em sua IDE. Para evitar qualquer incompatibilidade, sugiro que utilize o Intellij, pois foi a IDE usada no desenvolvimento.
 - Execute o arquivo `Main`, localizado em `src/main/java/org/project`
 
 ## Decisões
@@ -17,6 +17,14 @@ Para melhor interação com o usuário, decidi criar um menu para ele digitar a 
 <br>
 Como uma leitura pode ter mais de um problema, decidi criar no objeto uma lista de problemas que são adicionado a ela durante sua validação e criação. Como ter um problema não impede a leitura de existir ou de ter algum dado que possa ser usado de outra forma, ela pode ser instanciada mesmo tendo problemas em sua lista. Porém, se ela tiver pelo menos 1 problema na lista, automaticamente ela altera a situação para inválida.
 <br>
+
+**Caminho fornecido não contém pastas das estações**
+<br>
+Caso o usuário digite a url de uma pasta que não contenha subpastas com "EST-" no nome, o sistema considera uma pasta válida, se ela existir. Porém, ao tentar realizar uma ação do menu, o sistema irá informar que não foram encontradas as estações e pede que o usuário digite uma nova url através da opção 3 do menu.
+<br>
+
+## Limitações conhecidas
+O sistema não foi projeto para ser executado através de linha de comando. Ele deve ser executado conforme as instruções e interagir através do menu.
 
 ## Uso de I.A
 **Modelo: Gemini**
@@ -41,4 +49,4 @@ A IA me forneceu o código básico que recebe a url e lê as linhas do arquivo. 
 <br><br>
 - Conferência de resultados do programa com os dados dos arquivos.
 <br>
-Usei a IA para conferir se havia erros de horário repetidos em alguns arquivos de teste pois os resultados da aplicação estavam mostrando problemas. Assim, consegui identificar uma validação incorreta que estava adicionando problemas em leituras que estavam corretas.
+Usei a IA para conferir se havia erros de horário repetidos em alguns arquivos de teste pois os resultados da aplicação estavam mostrando problemas. Assim, consegui identificar uma validação incorreta que estava adicionando problemas em leituras que estavam corretas. Durante esse uso específico também foi utilizado o ChatGPT para dupla conferência.
