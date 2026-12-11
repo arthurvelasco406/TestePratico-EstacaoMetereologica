@@ -1,0 +1,265 @@
+
+------------------------- SAÍDA RESUMO POR ESTAÇÃO -------------------------
+
+
+======= SISTEMA DE ANÁLISE DE ESTAÇÕES METE0ROLÓGICAS =======
+_____________________________________________________________
+Informe um caminho válido para a pasta principal com os dados das estações: /home/usuario/Área de trabalho/teste-pratico-dados-estacoes/estacoes
+
+Pasta válida!
+
+
+==========================
+|          MENU          |
+==========================
+0 - Sair
+1 - Resumo por estação
+2 - Relatório de problemas
+3 - Informar nova pasta de dados
+Escolha uma opção: 1
+
+
+================================
+|      RESUMO POR ESTAÇÃO      |
+================================
+
+================================
+Estação: EST-01
+Nome: Lagoa dos Barros
+Situação: ATIVA
+
+-> Total leituras: 336
+-> Leituras válidas: 336
+-> Temperatura média (ºC): 21,00
+-> Temperatura máxima (ºC): 27.8
+-> Temperatura mínima (ºC): 13.5
+-> Chuva total (mm): 38,30
+
+================================
+Estação: EST-02
+Nome: Morro da Borússia
+Situação: ATIVA
+
+-> Total leituras: 336
+-> Leituras válidas: 336
+-> Temperatura média (ºC): 17,57
+-> Temperatura máxima (ºC): 23.7
+-> Temperatura mínima (ºC): 10.8
+-> Chuva total (mm): 45,70
+
+================================
+Estação: EST-03
+Nome: Barra do Rio
+Situação: ATIVA
+
+-> Leituras válidas: Estação sem leituras válidas!
+-> Temperatura média (ºC): Estação sem leituras válidas!
+-> Temperatura máxima (ºC): Estação sem leituras válidas!
+-> Temperatura mínima (ºC): Estação sem leituras válidas!
+-> Chuva total (mm): Estação sem leituras válidas!
+
+================================
+Estação: EST-04
+Nome: Estação sem arquivo info.txt
+Situação: Estação sem arquivo info.txt
+
+-> Total leituras: 336
+-> Leituras válidas: 336
+-> Temperatura média (ºC): 21,54
+-> Temperatura máxima (ºC): 30.0
+-> Temperatura mínima (ºC): 14.6
+-> Chuva total (mm): 42,90
+
+================================
+Estação: EST-05
+Nome: Praia Central
+Situação: ATIVA
+
+-> Total leituras: 336
+-> Leituras válidas: 333
+-> Temperatura média (ºC): 22,41
+-> Temperatura máxima (ºC): 29.6
+-> Temperatura mínima (ºC): 15.5
+-> Chuva total (mm): 41,20
+
+================================
+Estação: EST-06
+Nome: Serra do Pinto
+Situação: MANUTENCAO
+
+-> Total leituras: 336
+-> Leituras válidas: 332
+-> Temperatura média (ºC): 18,10
+-> Temperatura máxima (ºC): 26.0
+-> Temperatura mínima (ºC): 9.3
+-> Chuva total (mm): 58,70
+
+================================
+Estação: EST-07
+Nome: Arroio Teixeira
+Situação: ATIVA
+
+-> Total leituras: 338
+-> Leituras válidas: 336
+-> Temperatura média (ºC): 21,99
+-> Temperatura máxima (ºC): 28.8
+-> Temperatura mínima (ºC): 14.7
+-> Chuva total (mm): 41,10
+
+================================
+Estação: EST-08
+Nome: Lagoa da Pinguela
+Situação: ATIVA
+
+-> Total leituras: 336
+-> Leituras válidas: 334
+-> Temperatura média (ºC): 21,03
+-> Temperatura máxima (ºC): 29.2
+-> Temperatura mínima (ºC): 12.7
+-> Chuva total (mm): 41,30
+
+================================
+Estação: EST-09
+Nome: Vale do Maquiné
+Situação: MANUTENCAO
+
+-> Leituras válidas: Estação sem leituras válidas!
+-> Temperatura média (ºC): Estação sem leituras válidas!
+-> Temperatura máxima (ºC): Estação sem leituras válidas!
+-> Temperatura mínima (ºC): Estação sem leituras válidas!
+-> Chuva total (mm): Estação sem leituras válidas!
+
+================================
+Estação: EST-10
+Nome: Itapeva
+Situação: ATIVA
+
+-> Total leituras: 331
+-> Leituras válidas: 330
+-> Temperatura média (ºC): 20,48
+-> Temperatura máxima (ºC): 26.3
+-> Temperatura mínima (ºC): 14.4
+-> Chuva total (mm): 27,20
+
+
+
+------------------------- SAÍDA RELATÓRIO DE ERROS -------------------------
+
+
+
+==========================
+|          MENU          |
+==========================
+0 - Sair
+1 - Resumo por estação
+2 - Relatório de problemas
+3 - Informar nova pasta de dados
+Escolha uma opção: 2
+
+
+====================================
+|      RELATÓRIO DE PROBLEMAS      |
+====================================
+
+==========================================
+Estação: EST-01 - Lagoa dos Barros
+---- Problemas de arquivo
+*** Nenhum problema com os arquivos da estação ***
+
+---- Problemas das leituras
+*** Nenhum problema com as leituras dessa estação ***
+
+==========================================
+Estação: EST-02 - Morro da Borússia
+---- Problemas de arquivo
+*** Nenhum problema com os arquivos da estação ***
+
+---- Problemas das leituras
+*** Nenhum problema com as leituras dessa estação ***
+
+==========================================
+Estação: EST-03 - Barra do Rio
+---- Problemas de arquivo
+* Tipo: Arquivo leituras.csv ausente - Arquivo: /home/usuario/Área de trabalho/teste-pratico-dados-estacoes/estacoes/EST-03/leituras.csv
+
+---- Problemas das leituras
+*** Nenhum problema com as leituras dessa estação ***
+
+==========================================
+Estação: EST-04 - [Arquivo info.txt não consta nome]
+---- Problemas de arquivo
+* Tipo: Arquivo info.txt ausente - Arquivo: /home/usuario/Área de trabalho/teste-pratico-dados-estacoes/estacoes/EST-04/info.txt
+
+---- Problemas das leituras
+*** Nenhum problema com as leituras dessa estação ***
+
+==========================================
+Estação: EST-05 - Praia Central
+---- Problemas de arquivo
+*** Nenhum problema com os arquivos da estação ***
+
+---- Problemas das leituras
+* Linha: 42 - Tipo: Umidade fora da fixa - Arquivo: /home/usuario/Área de trabalho/teste-pratico-dados-estacoes/estacoes/EST-05/leituras.csv
+* Linha: 43 - Tipo: Umidade fora da fixa - Arquivo: /home/usuario/Área de trabalho/teste-pratico-dados-estacoes/estacoes/EST-05/leituras.csv
+* Linha: 202 - Tipo: Umidade fora da fixa - Arquivo: /home/usuario/Área de trabalho/teste-pratico-dados-estacoes/estacoes/EST-05/leituras.csv
+
+==========================================
+Estação: EST-06 - Serra do Pinto
+---- Problemas de arquivo
+*** Nenhum problema com os arquivos da estação ***
+
+---- Problemas das leituras
+* Linha: 102 - Tipo: Valor ausente - Arquivo: /home/usuario/Área de trabalho/teste-pratico-dados-estacoes/estacoes/EST-06/leituras.csv
+* Linha: 103 - Tipo: Valor ausente - Arquivo: /home/usuario/Área de trabalho/teste-pratico-dados-estacoes/estacoes/EST-06/leituras.csv
+* Linha: 104 - Tipo: Valor ausente - Arquivo: /home/usuario/Área de trabalho/teste-pratico-dados-estacoes/estacoes/EST-06/leituras.csv
+* Linha: 252 - Tipo: Valor ausente - Arquivo: /home/usuario/Área de trabalho/teste-pratico-dados-estacoes/estacoes/EST-06/leituras.csv
+
+==========================================
+Estação: EST-07 - Arroio Teixeira
+---- Problemas de arquivo
+*** Nenhum problema com os arquivos da estação ***
+
+---- Problemas das leituras
+* Linha: 63 - Tipo: Horário repetido - Arquivo: /home/usuario/Área de trabalho/teste-pratico-dados-estacoes/estacoes/EST-07/leituras.csv
+* Linha: 183 - Tipo: Horário repetido - Arquivo: /home/usuario/Área de trabalho/teste-pratico-dados-estacoes/estacoes/EST-07/leituras.csv
+
+==========================================
+Estação: EST-08 - Lagoa da Pinguela
+---- Problemas de arquivo
+*** Nenhum problema com os arquivos da estação ***
+
+---- Problemas das leituras
+* Linha: 122 - Tipo: Formato inválido - Arquivo: /home/usuario/Área de trabalho/teste-pratico-dados-estacoes/estacoes/EST-08/leituras.csv
+* Linha: 122 - Tipo: Formato inválido - Arquivo: /home/usuario/Área de trabalho/teste-pratico-dados-estacoes/estacoes/EST-08/leituras.csv
+* Linha: 302 - Tipo: Formato inválido - Arquivo: /home/usuario/Área de trabalho/teste-pratico-dados-estacoes/estacoes/EST-08/leituras.csv
+
+==========================================
+Estação: EST-09 - Vale do Maquiné
+---- Problemas de arquivo
+* Tipo: Arquivo leituras.csv vazio (somente cabecalho) - Arquivo: /home/usuario/Área de trabalho/teste-pratico-dados-estacoes/estacoes/EST-09/leituras.csv
+
+---- Problemas das leituras
+*** Nenhum problema com as leituras dessa estação ***
+
+==========================================
+Estação: EST-10 - Itapeva
+---- Problemas de arquivo
+*** Nenhum problema com os arquivos da estação ***
+
+---- Problemas das leituras
+* Linha: 152 - Tipo: Formato inválido - Arquivo: /home/usuario/Área de trabalho/teste-pratico-dados-estacoes/estacoes/EST-10/leituras.csv
+
+------------------------------------------
+ TOTAL DE PROBLEMAS POR TIPO
+------------------------------------------
+ - Arquivo info.txt ausente: 1
+ - Arquivo leituras.csv ausente: 1
+ - Arquivo leituras.csv vazio (somente cabecalho): 1
+ - Formato inválido: 4
+ - Valor ausente: 4
+ - Temperatura fora da faixa: 0
+ - Umidade fora da fixa: 3
+ - Chuva negativa: 0
+ - Horário repetido: 2
+------------------------------------------
+Total geral de problemas: 16
