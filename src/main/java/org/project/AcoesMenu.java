@@ -15,6 +15,12 @@ public class AcoesMenu {
 
     public void gerarResumoPorEstacao(String pastaPrincipal) {
         ArrayList<Estacao> estacoes = leitor.lerDados(pastaPrincipal);
+
+        if (estacoes.isEmpty()){
+            System.out.println("\nOps... o caminho informado não contém pastas de estações. \nSelecione a opção 3 e infome um novo caminho");
+            return;
+        }
+
         estacoes.sort(Comparator.comparing(Estacao::getCodigo, String.CASE_INSENSITIVE_ORDER));
 
         System.out.println("\n\n================================");
@@ -110,6 +116,12 @@ public class AcoesMenu {
 
     public void gerarRelatorioProblemas(String pastaPrincipal) {
         ArrayList<Estacao> estacoes = leitor.lerDados(pastaPrincipal);
+
+        if (estacoes.isEmpty()){
+            System.out.println("Ops... o caminho informado não contém pastas de estações. \nSelecione a opção 3 e infome um novo caminho");
+            return;
+        }
+
         estacoes.sort(Comparator.comparing(Estacao::getCodigo, String.CASE_INSENSITIVE_ORDER));
 
         System.out.println("\n\n====================================");

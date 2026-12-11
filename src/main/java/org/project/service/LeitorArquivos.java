@@ -36,7 +36,10 @@ public class LeitorArquivos {
         try {
             fluxo = Files.list(pasta);
             fluxo.forEach(subpastaEstacao -> {
-                estacoes.add(getEstacao(subpastaEstacao));
+                //Garante que vai ler apenas pastas de estacoes
+                if (subpastaEstacao.getFileName().toString().contains("EST-")){
+                    estacoes.add(getEstacao(subpastaEstacao));
+                }
             });
 
         } catch (IOException e) {
