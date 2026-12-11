@@ -12,7 +12,7 @@ public class Main {
 
         AcoesMenu acoesMenu = new AcoesMenu();
 
-        System.out.println("\n======= SISTEMA DE ANÁLISE DE ESTAÇÕES METEREOLÓGICAS =======");
+        System.out.println("\n======= SISTEMA DE ANÁLISE DE ESTAÇÕES METE0ROLÓGICAS =======");
         System.out.println("_____________________________________________________________");
 
         try {
